@@ -1,0 +1,5 @@
+name: thinkboard-local
+values:
+  - key: baseURL
+    value: ''
+color: 0

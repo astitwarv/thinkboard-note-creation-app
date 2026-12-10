@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: all;      /* imports all the pre defined themes of daisy UI  */
+}

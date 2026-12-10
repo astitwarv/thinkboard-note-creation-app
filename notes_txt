@@ -1,0 +1,39 @@
+
+Refer to the note board to know the basic structure and technologies used in the app
+MERN: MongoDB, ExpressJs, React Native, Node js
+
+MongoDB: non relational DB 
+Express js: framework that sits on nodejs and defines HTTP requests
+React Native: front end 
+node js: runtime environment for js
+
+
+Node mon package: 
+checks for every change in the code and reflects those changes on live without restarting the whole server. 
+
+Endpoint is the combination of a URL + HTTP method that lets the client interact with a specific resource. 
+
+Controllers handle the logic of the app inside one file
+
+Postman → Express route → Controller → Mongoose Model → MongoDB Atlas
+
+
+
+IMPORTANT: 
+
+res.status(201)- Only sets the status code. Nothing is sent yet, so .json() can send the body afterwards.
+res.sendStatus(201)- Sets the code and sends the response immediately, with the body "Created". The response is finished.
+
+middle ware: 
+a function that runs between a request arriving and the response being sent. In Express it has this shape:
+function myMiddleware(req, res, next) { ... }
+
+in simple words, a task that shall be done before passing a response
+
+Application of middleware: Authorisation check, rate limiting
+#implementing rate limit: 
+upstash 
+
+
+
+
