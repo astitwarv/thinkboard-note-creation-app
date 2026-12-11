@@ -3,6 +3,7 @@ import { ArrowLeftIcon, CloudCog } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import axios from "axios"; 
+import api from "../lib/axios.js";
 
 const CreatePage = () => {
   const [title, setTitle] = useState("");
@@ -13,16 +14,19 @@ const CreatePage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();     // stop the reload, so your code takes over...like ...validate, axios.post, toast, navigate
 
-    if(!title.trim() || !content.trim()){    // ignores trail spaces 
-      toast.error("All fields are required"); 
-      return; 
 
+    //! empty title and content check 
+    if(!title.trim() || !content.trim()){    // ignores trail spaces 
+      toast.error("All fields are required", {
+        id: "network-error"       // added ID to avoid stacking up error in the UI 
+      }); 
+      return; 
     }
 
 
     setLoading(true);
     try{
-      await axios.post("http://localhost:5001/api/notes", {
+      await api.post("/notes", {
         title, 
         content
       })
@@ -31,6 +35,16 @@ const CreatePage = () => {
     }catch(error){
       console.log("Error creating notes")
       toast.error("Failed to create note. Please try again ")
+
+      // adding rate limit when the error occurs 
+      if(error.response.status === 429){
+        toast.error("Slow down! You are creating notes too fast.",{id:"error-prevent"}, {
+          duration: 4000, 
+          icon: "💀", 
+        });
+      }else{
+        toast.error("Failed to create note")
+      }
     }finally{
       setLoading(false); 
     }
