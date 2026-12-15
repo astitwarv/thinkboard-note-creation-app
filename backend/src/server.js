@@ -19,7 +19,7 @@ const PORT = process.env.PORT || 5001;
 // 1. Cors
 // 2. express.json- reads the JSON body of each incoming request and turns it into a JavaScript object at req.body
 // 3. ratelimiter
-app.use (cors({
+app.use (cors({             // cors allows react frontend and nodeJs/expressjs backend to communicate when they are running on different ports  
     origin: "http://localhost:5173", 
 })); 
 app.use(express.json());    //reads the JSON body of each incoming request and turns it into a JavaScript object at req.body
