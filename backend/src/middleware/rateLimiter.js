@@ -3,7 +3,7 @@ import ratelimit from "../config/upstash.js";
 
 const  rateLimiter = async (req, res, next) => {
   try{
-  const {success} = await ratelimit.limit("user-id");    //? every user (based on its user id) will be rate limited 
+  const { success } = await ratelimit.limit(req.ip);    //? every user (based on its IP address) will be rate limited 
 
   if(!success){
     return res.status(429).json({message: "Too many requests, please try again later"})

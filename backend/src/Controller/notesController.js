@@ -1,5 +1,6 @@
 import Note from "../models/Note.js"
 
+//! The LOGIC of the whole app sits here
 export async function getAllNotes  (req, res) {
     try{
         const notes = await Note.find().sort({createdAt: -1});        // fetches all the notes of Note object with the newest first 
@@ -27,7 +28,7 @@ export async function fetchNote (req, res) {
 export async function createNotes  (req, res){
     try{
         const {title, content} = req.body; 
-        const newNote = new Note({title, content});         // new model (object) of the schema
+        const newNote = new Note({title, content});         // new model (object) of the noteSchema
         await newNote.save(); 
         res.status(201).json({messages: "Note created successfully"}); 
     }catch(error ){

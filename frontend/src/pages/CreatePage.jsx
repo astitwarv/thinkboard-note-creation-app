@@ -37,7 +37,7 @@ const CreatePage = () => {
       toast.error("Failed to create note. Please try again ")
 
       // adding rate limit when the error occurs 
-      if(error.response.status === 429){
+      if(error.response?.status === 429){
         toast.error("Slow down! You are creating notes too fast.",{id:"error-prevent"}, {
           duration: 4000, 
           icon: "💀", 
@@ -91,6 +91,7 @@ const CreatePage = () => {
                     {loading ? "Creating..." : "Create Note"}
                   </button>
                 </div>
+
               </form>
             </div>
           </div>

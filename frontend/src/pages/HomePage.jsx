@@ -34,6 +34,10 @@ const HomePage = () => {
     }
     fetchNotes();       // self calling fetch notes at every request 
   }, [])
+
+
+
+    
   return (
     <div className ="min-h-screen">
       <NavBar/>
@@ -52,5 +56,8 @@ const HomePage = () => {
     </div>
   )
 }
+
+
+
 
 export default HomePage; 

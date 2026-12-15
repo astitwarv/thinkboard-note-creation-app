@@ -8,7 +8,7 @@ export const connectDB = async ()=>{
         console.log("Mongo DB Connected successfully"); 
         console.log("URI loaded:", !!process.env.MONGO_URI);   // true / false
     }catch (error){
-        console.log("cant connect to db");
+        console.log("cant connect to db", error);
         process.exit(1); 
     }
 }

@@ -125,4 +125,8 @@ const NoteDetailPage = () => {
     </div>
   );
 };
+
+
+
+
 export default NoteDetailPage;
