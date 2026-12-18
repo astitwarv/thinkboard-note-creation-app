@@ -3,12 +3,14 @@ import express from "express";
 import noteRoutes from "./routes/notesRoutes.js"; 
 import { connectDB } from "./config/db.js";
 import rateLimiter from "./middleware/rateLimiter.js";
+import authRoutes from "./routes/authRoutes.js";
 dotenv.config(); 
-import cors from "cors"; 
+import cors from "cors";
 import path from "path"; 
 
 // console.log(process.env.MONGO_URI);  // displays the mongo db key 
-
+//Check for if cryptjs, cookie-parser and jsonwebtoken are loaded as dependency or not: 
+//console.log("JWT secret loaded:", !!process.env.JWT_SECRET, "| Brevo key loaded:", !!process.env.BREVO_API_KEY);
 const app = express(); 
 const PORT = process.env.PORT || 5001; 
 
@@ -40,7 +42,8 @@ app.set("trust proxy", 1);
 // })
 
 //routing
-app.use("/api/notes", noteRoutes, rateLimiter); 
+app.use("/api/auth", authRoutes);
+app.use("/api/notes", rateLimiter, noteRoutes);
 if (process.env.NODE_ENV === "production") {
     app.use(express.static(path.join(__dirname, "../frontend/dist")));
 

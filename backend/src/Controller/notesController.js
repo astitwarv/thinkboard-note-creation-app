@@ -1,6 +1,6 @@
 import Note from "../models/Note.js"
 
-//! The LOGIC of the whole app sits here
+//! The LOGIC of manipulating notes sits here
 export async function getAllNotes  (req, res) {
     try{
         const notes = await Note.find().sort({createdAt: -1});        // fetches all the notes of Note object with the newest first 
