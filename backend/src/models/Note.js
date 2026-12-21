@@ -5,7 +5,14 @@ import mongoose from "mongoose";
 
 
 const noteSchema = new mongoose.Schema(
-    {
+    {   
+        // each note belongs to its user. A user can only see its own notes only. 
+        user:{
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true,
+            index: true,
+        }, 
         title:{
             type: String, 
             required: true
