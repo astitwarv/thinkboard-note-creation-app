@@ -6,6 +6,7 @@ import rateLimiter from "./middleware/rateLimiter.js";
 import authRoutes from "./routes/authRoutes.js";
 dotenv.config(); 
 import cors from "cors";
+import cookieParser from "cookie-parser"; 
 import path from "path"; 
 
 // console.log(process.env.MONGO_URI);  // displays the mongo db key 
@@ -31,6 +32,7 @@ if (process.env.NODE_ENV !== "production") {
     app.use(cors({ origin: "http://localhost:5173" }));
 }
 app.use(express.json());    //reads the JSON body of each incoming request and turns it into a JavaScript object at req.body
+app.use(cookieParser());        // converts raw cookie header into an object 
 const __dirname = path.resolve(); 
 app.set("trust proxy", 1);          
 

@@ -72,3 +72,8 @@ export function logout(req, res){
   clearAuthCookie(res); 
   res.status(200).json({message: "Logged out successfully"}); 
 }
+
+// req.user gets the authorized user from the protect.js and me() passes the authorized user only 
+export function me(req, res) {
+  res.status(200).json(publicUser(req.user));
+}
