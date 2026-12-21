@@ -1,9 +1,10 @@
 import express from "express";
-import { signup, login, logout, me} from "../Controller/authController.js";
+import { signup, login, logout, me, forgotPassword} from "../Controller/authController.js";
 import {protect} from "../middleware/protect.js"; 
 
 const router = express.Router();
 
+router.post("/forgot-password", forgotPassword);
 router.post("/signup", signup);
 router.post("/login", login);
 router.post("/logout", logout);

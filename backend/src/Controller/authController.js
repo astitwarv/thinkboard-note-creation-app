@@ -1,5 +1,8 @@
 import { clearAuthCookie, setAuthCookie } from "../lib/token.js";
 import User from "../models/User.js"; 
+import crypto from "crypto";
+import bcrypt from "bcryptjs";
+import { sendEmail } from "../lib/email.js";
 
 
 
@@ -76,4 +79,50 @@ export function logout(req, res){
 // req.user gets the authorized user from the protect.js and me() passes the authorized user only 
 export function me(req, res) {
   res.status(200).json(publicUser(req.user));
+}
+
+export async function forgotPassword(req, res){
+  const genericReply = {message:"if the email is registered, the code is sent" }; 
+
+  try{
+    const email = req.body.email?.trim().toLowerCase(); 
+    if(!email){
+      return res.status(400).json({message: "Email is required"}); 
+    }
+
+    const user = await User.findOne({email}); 
+    if(!user){
+      return res.status(200).json(genericReply);
+    }
+
+
+    const otp = crypto.randomInt(100000, 1000000 ).toString();
+    user.resetOtpHash = await bcrypt.hash(otp, 10);     // securing the otp by hashing
+    user.resetOtpExpires =new Date (Date.now() + OTP_TTL_MINUTES * 60 *1000 ); 
+    user.resetOtpAttempts = 0; 
+
+    await user.save(); 
+
+    try{
+      await sendEmail({
+        to: user.email,
+        subject: "Your ThinkBoard password reset code",
+        html: `<p>Your password reset code is:</p>
+               <h2 style="letter-spacing:4px">${otp}</h2>
+               <p>It expires in ${OTP_TTL_MINUTES} minutes. If you didn't ask for this, you can ignore this email.</p>`,
+        text: `Your ThinkBoard password reset code is ${otp}. It expires in ${OTP_TTL_MINUTES} minutes. If you didn't ask for this, ignore this email.`,
+      }); 
+    }catch(emailerror){
+      user.resetOtpHash = undefined;       // the code never reached the user, so cancel it
+      user.resetOtpExpires = undefined;
+      await user.save();
+      console.error("Error sending reset email", emailError);
+      return res.status(500).json({ message: "Could not send the reset email. Please try again." });
+    }
+
+    res.status(200).json(genericReply); 
+  }catch(error){
+    console.error("Error in forgotPassword controller", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
 }
