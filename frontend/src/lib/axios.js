@@ -1,10 +1,11 @@
-import axios from "axios"; 
-
+import axios from "axios";
 
 const BASE_URL =
   import.meta.env.MODE === "development" ? "http://localhost:5001/api" : "/api";
 
-const api = axios.create({ baseURL: BASE_URL });
+const api = axios.create({
+  baseURL: BASE_URL,  
+  withCredentials: true,   // send and receive the login cookie on every request
+});
 
-
-export default api; 
+export default api;

@@ -29,7 +29,7 @@ const PORT = process.env.PORT || 5001;
 
 // FOR PRODUCTION: 
 if (process.env.NODE_ENV !== "production") {
-    app.use(cors({ origin: "http://localhost:5173" }));
+    app.use(cors({ origin: "http://localhost:5173", credentials: true }));
 }
 app.use(express.json());    //reads the JSON body of each incoming request and turns it into a JavaScript object at req.body
 app.use(cookieParser());        // converts raw cookie header into an object 
