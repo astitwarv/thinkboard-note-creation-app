@@ -4,6 +4,7 @@ import CreatePage from "./pages/CreatePage";
 import NoteDetailPage from "./pages/NoteDetailPage";
 import LoginPage from "./pages/LoginPage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import SignupPage from "./pages/SignupPage";
 
 const App = () => {
   return (
@@ -12,7 +13,7 @@ const App = () => {
         {/* public */}
         <Route path="/login" element={<LoginPage />} />
 
-        {/* private: only for logged-in users */}
+        <Route path="/signup" element={<SignupPage />} />
         <Route path="/" element={<ProtectedRoute><HomePage /></ProtectedRoute>} />
         <Route path="/create" element={<ProtectedRoute><CreatePage /></ProtectedRoute>} />
         <Route path="/note/:id" element={<ProtectedRoute><NoteDetailPage /></ProtectedRoute>} />
