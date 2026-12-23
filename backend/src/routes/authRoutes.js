@@ -1,12 +1,14 @@
 import express from "express";
-import { signup, login, logout, me, forgotPassword, resetPassword} from "../Controller/authController.js";
-import {protect} from "../middleware/protect.js"; 
+import { signup, login, logout, me, forgotPassword, resetPassword } from "../Controller/authController.js";
+import { protect } from "../middleware/protect.js";
+import { authLimiter } from "../middleware/rateLimiter.js";
 
 const router = express.Router();
-router.post("/reset-password", resetPassword); 
-router.post("/forgot-password", forgotPassword);
-router.post("/signup", signup);
-router.post("/login", login);
+
+router.post("/signup", authLimiter, signup);
+router.post("/login", authLimiter, login);
+router.post("/forgot-password", authLimiter, forgotPassword);
+router.post("/reset-password", authLimiter, resetPassword);
 router.post("/logout", logout);
 router.get("/me", protect, me);
 
