@@ -1,24 +1,24 @@
-import React from 'react'; 
-import HomePage from './pages/HomePage'; 
-import CreatePage from './pages/CreatePage';
-import NoteDetailPage from './pages/NoteDetailPage';
-import {Route, Routes} from 'react-router'; 
-import toast from 'react-hot-toast';
+import { Route, Routes } from "react-router";
+import HomePage from "./pages/HomePage";
+import CreatePage from "./pages/CreatePage";
+import NoteDetailPage from "./pages/NoteDetailPage";
+import LoginPage from "./pages/LoginPage";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 const App = () => {
   return (
-  <div data-theme = "forest">
-    <div >
-      {/* <button onClick = {()=> toast.success("The button was pressed")} className="btn btn-primary">Click Here </button> */}
-      
+    <div data-theme="forest">
       <Routes>
-        <Route path = "/" element={<HomePage/>} />
-        <Route path = "/create" element={<CreatePage/>} />
-        <Route path = "/note/:id" element={<NoteDetailPage/>} />
+        {/* public */}
+        <Route path="/login" element={<LoginPage />} />
+
+        {/* private: only for logged-in users */}
+        <Route path="/" element={<ProtectedRoute><HomePage /></ProtectedRoute>} />
+        <Route path="/create" element={<ProtectedRoute><CreatePage /></ProtectedRoute>} />
+        <Route path="/note/:id" element={<ProtectedRoute><NoteDetailPage /></ProtectedRoute>} />
       </Routes>
     </div>
-  </div>
-  )
-}
+  );
+};
 
-export default App; 
+export default App;
