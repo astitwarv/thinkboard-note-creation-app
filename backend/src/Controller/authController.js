@@ -24,7 +24,7 @@ export async function signup(req,res){
       return res.status(400).json({message: "all fields are required"}); 
     }
     if(password.length < 8){
-      return res.status(400).json({message: "The length of the password must be above 8 characters"}); 
+      return res.status(400).json({message: "Password must be at least 8 characters"}); 
     }
 
     const existing = await User.findOne({email});     // checking if the email exists or not
@@ -141,7 +141,7 @@ export async function resetPassword(req, res){
     const { newPassword } = req.body;
 
     if(!email || !otp || !newPassword){
-      return res.status(400).json({message: "Email, code and new password has been registered"}); 
+      return res.status(400).json({message: "Email, code and new password are required"}); 
     }
     if(newPassword.length <8){
       return res.status(400).json({message: "Password must be at least 8 characters long"}); 
