@@ -4,7 +4,7 @@ import User from "../models/User.js";
 // verifies the correct and authorized user and sends as req.user 
 export const protect = async (req, res, next) => {
   try {
-    const token = req.cookies?.jwt;
+    const token = req.cookies?.jwt;   // getting the jwt from cookie 
     if (!token) {
       return res.status(401).json({ message: "Not logged in" });
     }
@@ -18,6 +18,7 @@ export const protect = async (req, res, next) => {
 
     req.user = user;   // later handlers know who is asking
     next();
+
   } catch (error) {
     if (error.name === "JsonWebTokenError" || error.name === "TokenExpiredError") {
       return res.status(401).json({ message: "Session expired, please log in again" });

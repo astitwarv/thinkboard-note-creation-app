@@ -1,4 +1,5 @@
-import mongoose from "mongoose";
+import mongoose from "mongoose";        // converts json schema'ed objects for mongo DB to store 
+// sits between nodejs objects and mongoDB documents
 
 // 1. schema- acts as a blueprint to the model (analogous to class)
 // 2. model- the objects of the schema 

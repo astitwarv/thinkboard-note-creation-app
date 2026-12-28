@@ -7,14 +7,13 @@ const userSchema = new mongoose.Schema(
     email: {type: String, required: true, unique: true, lowercase: true, trim: true}, 
     password: {type: String, required: true, minlength: 8, select: false}, 
 
-
-    // forgot password fields 
+    // if forgot password  
     resetOtpHash: {type: String, select: false}, 
     resetOtpExpires: {type: Date, select: false},
     resetOtpAttempts: {type: Number, default: 0,select:false},
 
   }, 
-  {timestamps: true}
+  {timestamps: true}      // adds createdAt and updatedAt
 ); 
 
 
@@ -25,7 +24,7 @@ userSchema.pre("save", async function () {
 });
 
 // checks a typed password against the stored hash
-userSchema.methods.comparePassword = function (candidate) {
+userSchema.methods.comparePassword = function (candidate) { 
   return bcrypt.compare(candidate, this.password);
 };
 

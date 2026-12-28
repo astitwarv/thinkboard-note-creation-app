@@ -81,7 +81,7 @@ const SignupPage = () => {
 
             <div className="flex flex-col gap-2">
               <label className="label">Confirm password</label>
-              <input name="confirm" type="password" autoComplete="new-password" placeholder="Type it again"
+              <input name="confirm" type="password" autoComplete="new-password" placeholder="Confirm your password"
                 className="input w-full" value={form.confirm} onChange={handleChange} />
             </div>
 

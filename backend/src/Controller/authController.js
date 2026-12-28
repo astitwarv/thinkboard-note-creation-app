@@ -50,7 +50,7 @@ export async function signup(req,res){
 // logic for loginin the user 
 export async function login(req, res){
   try{
-    const {password} = req.body; 
+    const {password} = req.body;      // destructuring: takes value from password field in the body and saves in a var 
     const email = req.body.email?.trim().toLowerCase(); 
 
     if (!email || !password){
